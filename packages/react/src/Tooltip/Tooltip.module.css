@@ -1,0 +1,44 @@
+.tooltip {
+  /* Reset the popover's default centering; the component sets top/left. */
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  box-sizing: border-box;
+  max-width: min(280px, 100vw - 16px);
+  padding: var(--ds-space-150) var(--ds-space-300);
+  border: 0;
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-color-bg-inverse);
+  color: var(--ds-color-text-inverse);
+  font-size: var(--ds-font-size-100);
+  line-height: var(--ds-font-line-height-snug);
+  box-shadow: var(--ds-shadow-md);
+
+  opacity: 0;
+  transition:
+    opacity var(--ds-duration-fast) var(--ds-easing-standard),
+    display var(--ds-duration-fast) allow-discrete,
+    overlay var(--ds-duration-fast) allow-discrete;
+}
+
+.tooltip:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .tooltip:popover-open {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tooltip {
+    transition-duration: 0s;
+  }
+}
+
+@media (forced-colors: active) {
+  .tooltip {
+    border: 1px solid CanvasText;
+  }
+}
