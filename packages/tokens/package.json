@@ -15,7 +15,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "src",
+    "README.md"
   ],
   "scripts": {
     "build": "node scripts/build.ts",
@@ -28,5 +30,20 @@
     "culori": "^4.0.2",
     "style-dictionary": "^5.8.0",
     "vitest": "^5.1.2"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "design-tokens",
+    "css-variables",
+    "dark-mode",
+    "w3c-design-tokens"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanielCamucatto/design-system.git",
+    "directory": "packages/tokens"
+  },
+  "homepage": "https://danielcamucatto.github.io/design-system"
 }

@@ -28,6 +28,8 @@ jobs:
       - name: Install Chromium for the story tests
         run: pnpm --filter docs exec playwright install --with-deps --only-shell chromium
       - run: pnpm test
+      - name: Pack, lint the packages and build the example app from the tarballs
+        run: pnpm check:package
       - uses: actions/upload-artifact@v7
         with:
           name: storybook-static

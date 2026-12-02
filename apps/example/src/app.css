@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  font-family: var(--ds-font-family-sans);
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--ds-space-800) var(--ds-space-600);
+  background: var(--ds-color-bg-canvas);
+  color: var(--ds-color-text-primary);
+}
+
+.page > * {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-400);
+  margin-bottom: var(--ds-space-600);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: var(--ds-font-size-700);
+}
+
+.form {
+  display: grid;
+  gap: var(--ds-space-500);
+}
+
+.actions {
+  display: flex;
+  gap: var(--ds-space-300);
+}
