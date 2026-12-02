@@ -1,6 +1,6 @@
 import { type MouseEvent, type ReactNode, type SyntheticEvent, useEffect, useId, useRef } from 'react';
-import { IconButton } from '../Button/IconButton';
-import { cx } from '../cx';
+import { IconButton } from '../Button/IconButton.js';
+import { cx } from '../cx.js';
 import styles from './Dialog.module.css';
 
 export interface DialogProps {

@@ -1,7 +1,7 @@
 import { type ChangeEvent, type ComponentPropsWithRef, createContext, type ReactNode, use, useId } from 'react';
 import fieldStyles from '../Field/Field.module.css';
 import styles from '../Choice/Choice.module.css';
-import { cx } from '../cx';
+import { cx } from '../cx.js';
 import group from './RadioGroup.module.css';
 
 interface RadioGroupContext {

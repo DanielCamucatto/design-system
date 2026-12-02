@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
-import { Tab, TabList, TabPanel, Tabs, type TabsProps } from './Tabs';
+import { Tab, TabList, TabPanel, Tabs, type TabsProps } from './Tabs.js';
 
 function CampaignTabs(props: Partial<TabsProps>) {
   return (

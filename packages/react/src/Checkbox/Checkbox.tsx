@@ -1,7 +1,7 @@
 import { type ComponentPropsWithRef, type ReactNode, useId } from 'react';
 import styles from '../Choice/Choice.module.css';
-import { mergeRefs } from '../Choice/mergeRefs';
-import { cx } from '../cx';
+import { mergeRefs } from '../Choice/mergeRefs.js';
+import { cx } from '../cx.js';
 
 export interface CheckboxProps extends Omit<ComponentPropsWithRef<'input'>, 'type'> {
   label: ReactNode;

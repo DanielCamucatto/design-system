@@ -7,7 +7,7 @@ import {
   useId,
   useState,
 } from 'react';
-import { cx } from '../cx';
+import { cx } from '../cx.js';
 import styles from './Tabs.module.css';
 
 interface TabsContext {

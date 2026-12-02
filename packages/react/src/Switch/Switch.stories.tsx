@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent } from 'storybook/test';
-import { Switch } from './Switch';
+import { Switch } from './Switch.js';
 
 const meta = {
   title: 'Components/Switch',

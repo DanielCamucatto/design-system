@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useRef } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { Button } from '../Button/Button';
-import { ToastProvider, useToast } from './Toast';
+import { Button } from '../Button/Button.js';
+import { ToastProvider, useToast } from './Toast.js';
 
 function Demo() {
   const { toast } = useToast();

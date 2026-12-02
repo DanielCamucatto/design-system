@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent } from 'storybook/test';
-import { Radio, RadioGroup, type RadioGroupProps } from './Radio';
+import { Radio, RadioGroup, type RadioGroupProps } from './Radio.js';
 
 const meta = {
   title: 'Components/RadioGroup',

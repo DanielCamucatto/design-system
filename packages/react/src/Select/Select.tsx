@@ -1,7 +1,7 @@
 import { type ComponentPropsWithRef } from 'react';
-import { Field, type FieldOwnProps } from '../Field/Field';
+import { Field, type FieldOwnProps } from '../Field/Field.js';
 import control from '../Field/control.module.css';
-import { cx } from '../cx';
+import { cx } from '../cx.js';
 import styles from './Select.module.css';
 
 export interface SelectProps extends FieldOwnProps, ComponentPropsWithRef<'select'> {

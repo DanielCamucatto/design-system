@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
-import { cx } from '../cx';
-import { Button, type ButtonProps } from './Button';
+import { cx } from '../cx.js';
+import { Button, type ButtonProps } from './Button.js';
 import styles from './Button.module.css';
 
 export interface IconButtonProps extends Omit<ButtonProps, 'children' | 'startIcon' | 'endIcon' | 'aria-label'> {

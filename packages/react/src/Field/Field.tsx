@@ -1,5 +1,5 @@
 import { type ReactNode, useId } from 'react';
-import { cx } from '../cx';
+import { cx } from '../cx.js';
 import styles from './Field.module.css';
 
 export interface FieldOwnProps {

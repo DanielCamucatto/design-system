@@ -1,6 +1,6 @@
 import { createContext, type ReactNode, use, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { IconButton } from '../Button/IconButton';
-import { cx } from '../cx';
+import { IconButton } from '../Button/IconButton.js';
+import { cx } from '../cx.js';
 import styles from './Toast.module.css';
 
 export type ToastTone = 'info' | 'success' | 'danger';

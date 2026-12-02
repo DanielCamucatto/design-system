@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { Button } from '../Button/Button';
-import { TextField } from '../TextField/TextField';
-import { Dialog, type DialogProps } from './Dialog';
+import { Button } from '../Button/Button.js';
+import { TextField } from '../TextField/TextField.js';
+import { Dialog, type DialogProps } from './Dialog.js';
 
 function DialogDemo(props: Partial<DialogProps> & { trigger?: string }) {
   const [open, setOpen] = useState(false);

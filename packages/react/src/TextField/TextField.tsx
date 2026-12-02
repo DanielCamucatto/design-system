@@ -1,7 +1,7 @@
 import { type ComponentPropsWithRef } from 'react';
-import { Field, type FieldOwnProps } from '../Field/Field';
+import { Field, type FieldOwnProps } from '../Field/Field.js';
 import styles from '../Field/control.module.css';
-import { cx } from '../cx';
+import { cx } from '../cx.js';
 
 export interface TextFieldProps extends FieldOwnProps, Omit<ComponentPropsWithRef<'input'>, 'children'> {
   /** Class for the wrapper; use `inputClassName` for the input itself. */

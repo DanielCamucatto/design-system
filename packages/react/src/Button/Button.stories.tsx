@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent } from 'storybook/test';
-import { Button } from './Button';
-import { IconButton } from './IconButton';
+import { Button } from './Button.js';
+import { IconButton } from './IconButton.js';
 
 const PlusIcon = () => (
   <svg width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75">

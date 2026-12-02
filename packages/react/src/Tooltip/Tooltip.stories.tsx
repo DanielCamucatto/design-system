@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, userEvent, waitFor, within } from 'storybook/test';
-import { Button } from '../Button/Button';
-import { Tooltip } from './Tooltip';
+import { Button } from '../Button/Button.js';
+import { Tooltip } from './Tooltip.js';
 
 const meta = {
   title: 'Components/Tooltip',

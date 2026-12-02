@@ -3,22 +3,46 @@
   "version": "0.0.0",
   "description": "Accessible React components built on native elements and the design tokens",
   "license": "MIT",
+  "keywords": [
+    "react",
+    "design-system",
+    "accessibility",
+    "components",
+    "design-tokens"
+  ],
+  "homepage": "https://danielcamucatto.github.io/design-system",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DanielCamucatto/design-system.git",
+    "directory": "packages/react"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"
   ],
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css"
   },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "README.md"
+  ],
   "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@danielcamucatto/tokens": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
-  },
-  "dependencies": {
-    "@danielcamucatto/tokens": "workspace:*"
   },
   "devDependencies": {
     "@storybook/react-vite": "^11.0.1",
@@ -26,6 +50,17 @@
     "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "storybook": "^11.0.1"
+    "storybook": "^11.0.1",
+    "vite": "^8.4.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./styles.css": "./dist/styles.css"
+    }
   }
 }
