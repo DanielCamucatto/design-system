@@ -1,5 +1,6 @@
-/* Story canvas only: docs pages keep Storybook's own look. */
-.sb-show-main {
+/* The page behind every story follows the theme, in Storybook and in the browser tests.
+   Docs pages draw their own background on top, so they are not affected. */
+body {
   background: var(--ds-color-bg-canvas);
   color: var(--ds-color-text-primary);
   font-family: var(--ds-font-family-sans);

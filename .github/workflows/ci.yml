@@ -25,6 +25,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm typecheck
+      - name: Install Chromium for the story tests
+        run: pnpm --filter docs exec playwright install --with-deps --only-shell chromium
       - run: pnpm test
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'

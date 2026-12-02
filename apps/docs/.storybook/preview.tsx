@@ -1,5 +1,4 @@
 import type { Preview } from '@storybook/react-vite';
-import { useEffect } from 'react';
 import '@danielcamucatto/tokens/tokens.css';
 import './preview.css';
 
@@ -21,13 +20,13 @@ const preview: Preview = {
       },
     },
   },
-  initialGlobals: { theme: 'light' },
+  // Tests run once per theme (see vitest.config.ts); the toolbar starts on light.
+  initialGlobals: { theme: import.meta.env.VITE_TEST_THEME ?? 'light' },
   decorators: [
     (Story, context) => {
       const theme = context.globals.theme as string;
-      useEffect(() => {
-        document.documentElement.dataset.theme = theme;
-      }, [theme]);
+      // Set during render, not in an effect, so axe and screenshots never see the wrong theme.
+      document.documentElement.dataset.theme = theme;
       return <Story />;
     },
   ],

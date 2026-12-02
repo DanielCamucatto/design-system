@@ -13,3 +13,4 @@ minimumReleaseAgeExclude:
   - '@storybook/react-vite@11.0.1'
   - '@storybook/react@11.0.1'
   - storybook@11.0.1
+  - '@storybook/addon-vitest@11.0.1'
