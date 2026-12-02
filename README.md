@@ -1,29 +1,46 @@
-# design-system · SCSS foundations
+# design-system
 
-The foundation layer of a design system in **Angular + SCSS**: design tokens, a reset, and a grid/flex layout system that any component library can build on.
+A design system in **React + TypeScript**: W3C design tokens with light and dark themes, accessible components built on native elements, and living documentation in Storybook.
 
-## Structure
+> **Rebuild in progress.** Phase 1 (tokens, themes, documentation, CI) is done; components come next. The 2023 Angular + SCSS version is kept in the [`v0-angular-2023`](https://github.com/DanielCamucatto/design-system/tree/v0-angular-2023) tag.
 
+**Docs:** https://danielcamucatto.github.io/design-system
+
+## What is here
+
+| Part                                 | What it does                                                                                         | Proof                                                                                                            |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [`packages/tokens`](packages/tokens) | Primitive, semantic and component tokens in the W3C format, compiled to CSS variables and TypeScript | [contrast test](packages/tokens/test/contrast.test.ts): every text/background pair passes WCAG AA in both themes |
+| [`apps/docs`](apps/docs)             | Storybook with the token reference and, soon, every component                                        | deployed to GitHub Pages on every push to `main`                                                                 |
+
+Decisions are recorded in [`docs/adr`](docs/adr): [tokens in three layers](docs/adr/0001-design-tokens.md), [components on platform primitives](docs/adr/0002-build-components-on-the-platform.md), [CSS Modules over CSS variables](docs/adr/0003-css-modules-over-css-variables.md).
+
+## Use the tokens
+
+```css
+@import '@danielcamucatto/tokens/tokens.css';
+
+.card {
+  background: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-primary);
+  padding: var(--ds-space-400);
+  border-radius: var(--ds-radius-lg);
+}
 ```
-src/app/design/scss/
-├── abstracts/   # tokens: color palette, colors, variables, mixins
-├── base/        # reset, defaults, flex system, grid system
-├── layout/      # grid and navbar layouts
-└── main.scss    # single entry point
+
+The theme follows the operating system. Force one with `<html data-theme="dark">` or `data-theme="light"`.
+
+## Develop
+
+Requirements: Node 22+ and pnpm 11.
+
+```bash
+pnpm install
+pnpm build                    # tokens, then the Storybook static build
+pnpm --filter docs dev        # Storybook on http://localhost:6106
+pnpm test                     # contrast checks (component tests come with the components)
 ```
 
-- **Tokens first**: colors and spacing defined once in `abstracts/` and reused through variables and mixins
-- **Layout utilities** built on CSS Grid and Flexbox (`_system-grid.scss`, `_system-flex.scss`)
-- **Layered architecture** (abstracts → base → layout), so it scales without specificity fights
-- One import (`main.scss`) to use the whole system in any Angular app
+## License
 
-## Stack
-
-Angular · SCSS · CSS Grid · Flexbox
-
-## Running locally
-
-```sh
-npm install
-npm start   # http://localhost:4200
-```
+MIT

@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Only packages listed with `true` may run install scripts (pnpm blocks the rest).
+allowBuilds:
+  esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@storybook/addon-a11y@11.0.1'
+  - '@storybook/addon-docs@11.0.1'
+  - '@storybook/builder-vite@11.0.1'
+  - '@storybook/react-vite@11.0.1'
+  - '@storybook/react@11.0.1'
+  - storybook@11.0.1
