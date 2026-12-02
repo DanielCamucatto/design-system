@@ -28,15 +28,52 @@ jobs:
       - name: Install Chromium for the story tests
         run: pnpm --filter docs exec playwright install --with-deps --only-shell chromium
       - run: pnpm test
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v5
         if: github.ref == 'refs/heads/main'
         with:
           path: apps/docs/storybook-static
 
+  visual:
+    name: Visual regression (Chromium, Firefox, WebKit)
+    needs: check
+    runs-on: ubuntu-latest
+    # The same image the baselines were made with (pnpm --filter docs visual:update), so the
+    # fonts and rendering match pixel for pixel.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      options: --ipc=host
+    env:
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+      - run: npx playwright test
+        working-directory: apps/docs/visual
+        env:
+          CI: true
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: visual-report
+          path: |
+            apps/docs/visual/report
+            apps/docs/visual/results
+          retention-days: 7
+
   deploy-docs:
     name: Deploy Storybook to GitHub Pages
     if: github.ref == 'refs/heads/main'
-    needs: check
+    needs: [check, visual]
     runs-on: ubuntu-latest
     permissions:
       pages: write

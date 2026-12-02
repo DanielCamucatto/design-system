@@ -84,3 +84,17 @@ export const Indeterminate: Story = {
 export const Disabled: Story = {
   args: { disabled: true, defaultChecked: true },
 };
+
+/** All states side by side, for review and the visual regression screenshots. */
+export const States: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 12 }}>
+      <Checkbox label="Unchecked" />
+      <Checkbox label="Checked" defaultChecked />
+      <Checkbox label="Indeterminate" indeterminate />
+      <Checkbox label="With hint" hint="Help text under the label." />
+      <Checkbox label="Disabled" disabled />
+      <Checkbox label="Disabled and checked" disabled defaultChecked />
+    </div>
+  ),
+};
