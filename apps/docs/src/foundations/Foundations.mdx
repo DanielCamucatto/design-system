@@ -1,0 +1,48 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorPalette } from './ColorPalette';
+import { SemanticColors } from './SemanticColors';
+import { RadiusAndShadow, SpacingScale, TypeScale } from './Scales';
+
+<Meta title="Foundations/Tokens" />
+
+# Design tokens
+
+Tokens are the single source of truth for every visual decision. They live in
+[`packages/tokens/src`](https://github.com/DanielCamucatto/design-system/tree/main/packages/tokens/src) in the
+[W3C Design Tokens](https://www.designtokens.org/) format and compile to CSS variables. There are three layers:
+
+1. **Primitives** describe what exists: the palette, the spacing scale, font sizes.
+2. **Semantic tokens** describe what something is for: `color.text.primary`, `color.border.focus`. Themes only change this layer.
+3. **Component tokens** describe shared component decisions, such as control heights and the focus ring.
+
+Components use semantic and component tokens only, so a theme change never touches component code.
+
+## Semantic colors
+
+Each row shows both themes. Contrast is measured against the background the color is used on; a test in the tokens
+package fails the build if any pair used by the components drops below WCAG AA. Use the toolbar to switch the theme of
+the component stories.
+
+<SemanticColors />
+
+## Palette
+
+Generated in OKLCH, where equal steps in lightness look equal, by `packages/tokens/scripts/generate-palette.ts`.
+
+<ColorPalette />
+
+## Typography
+
+Sizes are in `rem`, so text follows the font size the reader set in the browser.
+
+<TypeScale />
+
+## Spacing
+
+A 4 px grid. The step name is the value in hundredths of the base unit: `space.400` is 4 × 4 px.
+
+<SpacingScale />
+
+## Radius and shadow
+
+<RadiusAndShadow />
