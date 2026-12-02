@@ -1,0 +1,145 @@
+.button {
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-200);
+  height: var(--ds-control-height-md);
+  padding-inline: var(--ds-space-400);
+  border: var(--ds-border-width-thin) solid transparent;
+  border-radius: var(--ds-control-radius);
+  font: inherit;
+  font-size: var(--ds-font-size-200);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-easing-standard),
+    border-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.button:focus-visible {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+/* Sizes. `sm` is still 32px tall, above the 24px minimum target of WCAG 2.5.8. */
+.sm {
+  height: var(--ds-control-height-sm);
+  padding-inline: var(--ds-space-300);
+}
+.lg {
+  height: var(--ds-control-height-lg);
+  padding-inline: var(--ds-space-600);
+  font-size: var(--ds-font-size-300);
+}
+
+/* Variants */
+.primary {
+  background: var(--ds-color-accent-default);
+  color: var(--ds-color-text-on-accent);
+}
+.primary:hover {
+  background: var(--ds-color-accent-hover);
+}
+.primary:active {
+  background: var(--ds-color-accent-active);
+}
+
+.secondary {
+  background: var(--ds-color-bg-surface);
+  border-color: var(--ds-color-border-strong);
+  color: var(--ds-color-text-primary);
+}
+.secondary:hover {
+  background: var(--ds-color-bg-subtle);
+}
+.secondary:active {
+  background: var(--ds-color-bg-muted);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--ds-color-text-primary);
+}
+.ghost:hover {
+  background: var(--ds-color-bg-subtle);
+}
+.ghost:active {
+  background: var(--ds-color-bg-muted);
+}
+
+.danger {
+  background: var(--ds-color-danger-default);
+  color: var(--ds-color-text-on-accent);
+}
+.danger:hover {
+  background: var(--ds-color-danger-hover);
+}
+
+/* Disabled: native `disabled` (not focusable) or `aria-disabled` (focusable, explains itself). */
+.button:disabled,
+.button[aria-disabled='true']:not(.loading) {
+  background: var(--ds-color-bg-muted);
+  border-color: transparent;
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.loading {
+  cursor: progress;
+}
+.loading .label,
+.loading .icon {
+  opacity: 0;
+}
+
+.icon {
+  display: inline-flex;
+  font-size: 1.25em;
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid currentColor;
+  border-inline-end-color: transparent;
+  border-radius: var(--ds-radius-full);
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+  .spinner {
+    animation-duration: 2s;
+  }
+}
+
+@media (forced-colors: active) {
+  .button {
+    border-color: ButtonText;
+  }
+  .button:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+.iconOnly {
+  padding-inline: 0;
+  aspect-ratio: 1;
+}
