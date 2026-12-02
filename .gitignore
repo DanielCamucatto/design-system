@@ -7,5 +7,5 @@ coverage/
 test-results/
 playwright-report/
 __screenshots__/
-visual/results/
-visual/report/
+apps/docs/visual/results/
+apps/docs/visual/report/
