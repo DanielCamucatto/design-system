@@ -99,7 +99,9 @@
 }
 
 .visuallyHidden {
-  position: absolute;
+  /* Pinned to the top: at its static position after the page content it would add 1px of scroll. */
+  position: fixed;
+  inset: 0 auto auto 0;
   width: 1px;
   height: 1px;
   overflow: hidden;
