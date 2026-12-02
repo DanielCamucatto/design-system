@@ -1,0 +1,68 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"]
+      },
+      "mono": {
+        "$value": ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "100": {
+        "$value": "0.75rem"
+      },
+      "200": {
+        "$value": "0.875rem"
+      },
+      "300": {
+        "$value": "1rem"
+      },
+      "400": {
+        "$value": "1.125rem"
+      },
+      "500": {
+        "$value": "1.25rem"
+      },
+      "600": {
+        "$value": "1.5rem"
+      },
+      "700": {
+        "$value": "1.875rem"
+      },
+      "800": {
+        "$value": "2.25rem"
+      },
+      "$description": "In rem so text follows the font size the reader set in the browser."
+    },
+    "line-height": {
+      "$type": "number",
+      "tight": {
+        "$value": 1.2
+      },
+      "snug": {
+        "$value": 1.35
+      },
+      "normal": {
+        "$value": 1.5
+      }
+    }
+  }
+}

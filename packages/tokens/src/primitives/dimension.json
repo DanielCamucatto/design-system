@@ -1,0 +1,32 @@
+{
+  "space": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "050": { "$value": "2px" },
+    "100": { "$value": "4px" },
+    "150": { "$value": "6px" },
+    "200": { "$value": "8px" },
+    "300": { "$value": "12px" },
+    "400": { "$value": "16px" },
+    "500": { "$value": "20px" },
+    "600": { "$value": "24px" },
+    "800": { "$value": "32px" },
+    "1000": { "$value": "40px" },
+    "1200": { "$value": "48px" },
+    "1600": { "$value": "64px" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "sm": { "$value": "4px" },
+    "md": { "$value": "6px" },
+    "lg": { "$value": "10px" },
+    "xl": { "$value": "16px" },
+    "full": { "$value": "9999px" }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "thin": { "$value": "1px" },
+    "thick": { "$value": "2px" }
+  }
+}

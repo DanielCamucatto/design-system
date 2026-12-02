@@ -1,0 +1,32 @@
+{
+  "name": "@danielcamucatto/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens (W3C format) compiled to CSS variables with light and dark themes",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "palette": "node scripts/generate-palette.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node scripts/build.ts && vitest run"
+  },
+  "devDependencies": {
+    "@types/culori": "^4.0.1",
+    "culori": "^4.0.2",
+    "style-dictionary": "^5.8.0",
+    "vitest": "^5.1.2"
+  }
+}
