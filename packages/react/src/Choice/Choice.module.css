@@ -1,0 +1,153 @@
+/* Shared by Checkbox, Radio and Switch: a native input drawn over by an indicator. */
+.choice {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--ds-space-200);
+  align-items: start;
+  font-size: var(--ds-font-size-200);
+  line-height: var(--ds-font-line-height-snug);
+  color: var(--ds-color-text-primary);
+  cursor: pointer;
+}
+
+.choice:has(input:disabled) {
+  color: var(--ds-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Box that holds the real input and the drawn indicator; aligned with the first line of text. */
+.control {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  margin-top: 0.05em;
+}
+
+/* The real input stays in the page, sized like the indicator, so the browser keeps clicks,
+   keyboard, form submission and screen reader support. It is only made invisible. */
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.indicator {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: var(--ds-border-width-thin) solid var(--ds-color-border-strong);
+  background: var(--ds-color-bg-surface);
+  color: var(--ds-color-text-on-accent);
+  pointer-events: none;
+  transition:
+    background-color var(--ds-duration-fast) var(--ds-easing-standard),
+    border-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.checkbox {
+  border-radius: var(--ds-radius-sm);
+}
+.radio {
+  border-radius: var(--ds-radius-full);
+}
+
+.mark {
+  visibility: hidden;
+}
+
+.input:checked + .indicator,
+.input:indeterminate + .indicator {
+  border-color: var(--ds-color-accent-default);
+  background: var(--ds-color-accent-default);
+}
+.input:checked + .indicator .mark.whenChecked,
+.input:indeterminate + .indicator .mark.whenIndeterminate {
+  visibility: visible;
+}
+.input:indeterminate + .indicator .mark.whenChecked {
+  visibility: hidden;
+}
+
+.input:hover:not(:disabled, :checked, :indeterminate) + .indicator {
+  border-color: var(--ds-color-text-secondary);
+}
+
+.input:focus-visible + .indicator {
+  outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring-color);
+  outline-offset: var(--ds-focus-ring-offset);
+}
+
+.input[aria-invalid='true'] + .indicator,
+:global([role='radiogroup'][aria-invalid='true']) .input + .indicator {
+  border-color: var(--ds-color-danger-default);
+}
+
+.input:disabled + .indicator {
+  border-color: var(--ds-color-border-default);
+  background: var(--ds-color-bg-muted);
+  color: var(--ds-color-text-disabled);
+}
+
+/* Switch: a track with a thumb that slides. */
+.track {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border-radius: var(--ds-radius-full);
+  justify-items: start;
+}
+.thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-color-text-secondary);
+  transition:
+    translate var(--ds-duration-normal) var(--ds-easing-standard),
+    background-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+.input:checked + .track .thumb {
+  translate: 16px 0;
+  background: var(--ds-color-text-on-accent);
+}
+.input:disabled + .track .thumb {
+  background: var(--ds-color-text-disabled);
+}
+
+.text {
+  display: grid;
+  gap: var(--ds-space-050);
+}
+.hint {
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-font-size-100);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indicator,
+  .thumb {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .input:checked + .indicator,
+  .input:indeterminate + .indicator {
+    background: Highlight;
+    border-color: Highlight;
+  }
+  .mark,
+  .thumb {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+  .thumb {
+    background: CanvasText;
+  }
+  .input:checked + .track .thumb {
+    background: HighlightText;
+  }
+}

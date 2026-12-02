@@ -1,0 +1,25 @@
+.group {
+  display: grid;
+  gap: var(--ds-space-200);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: var(--ds-font-size-200);
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--ds-space-100);
+}
+
+.options {
+  display: grid;
+  gap: var(--ds-space-300);
+}
+
+.inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-300) var(--ds-space-600);
+}

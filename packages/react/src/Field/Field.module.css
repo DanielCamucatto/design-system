@@ -1,0 +1,37 @@
+.field {
+  display: grid;
+  gap: var(--ds-space-150);
+  font-size: var(--ds-font-size-200);
+  line-height: var(--ds-font-line-height-snug);
+}
+
+.label {
+  color: var(--ds-color-text-primary);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.required {
+  color: var(--ds-color-text-danger);
+}
+
+.hint,
+.error {
+  margin: 0;
+  font-size: var(--ds-font-size-100);
+}
+
+.hint {
+  color: var(--ds-color-text-secondary);
+}
+
+/* The icon makes the error recognizable without color (WCAG 1.4.1). */
+.error {
+  display: flex;
+  gap: var(--ds-space-100);
+  align-items: flex-start;
+  color: var(--ds-color-text-danger);
+}
+.error svg {
+  flex: none;
+  margin-top: 0.15em;
+}

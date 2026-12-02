@@ -1,0 +1,24 @@
+.wrapper {
+  position: relative;
+}
+
+.select {
+  appearance: none;
+  padding-inline-end: var(--ds-space-1000);
+  cursor: pointer;
+}
+
+.chevron {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--ds-space-300);
+  margin-block: auto;
+  color: var(--ds-color-text-secondary);
+  pointer-events: none;
+}
+
+@media (forced-colors: active) {
+  .chevron {
+    color: CanvasText;
+  }
+}
