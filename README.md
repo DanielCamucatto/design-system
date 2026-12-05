@@ -88,6 +88,10 @@ Releases go through [Changesets](.changeset/README.md): pending changesets on `m
 
 The 2023 Angular + SCSS version is kept in the [`v0-angular-2023`](https://github.com/DanielCamucatto/design-system/tree/v0-angular-2023) tag.
 
+## Author
+
+Built by [Daniel Camuçatto](https://danielcamucatto.dev.br/?utm_source=github&utm_medium=readme&utm_campaign=design-system), who writes about software engineering and security with AI agents at [danielcamucatto.dev.br/artigos](https://danielcamucatto.dev.br/artigos/?utm_source=github&utm_medium=readme&utm_campaign=design-system) (pt-BR).
+
 ## License
 
 MIT
